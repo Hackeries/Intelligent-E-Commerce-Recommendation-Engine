@@ -1,0 +1,7 @@
+export { User, type IUser, type IUserPreferences } from './User.js'
+export { Product, type IProduct, type IProductAttributes, type IProductInventory, type IProductRating } from './Product.js'
+export { Event, type IEvent, type IEventContext, type EventType, type Placement } from './Event.js'
+export { UserFeatures, type IUserFeatures, type ICategoryAffinity, type IItemAffinity } from './UserFeatures.js'
+export { ItemAssociation, type IItemAssociation, type IRelatedItem } from './ItemAssociation.js'
+export { RecommendationLog, type IRecommendationLog, type IRecommendationMetadata, type Algorithm } from './RecommendationLog.js'
+export { Order, type IOrder, type IOrderItem, type IShippingAddress, type OrderStatus } from './Order.js'

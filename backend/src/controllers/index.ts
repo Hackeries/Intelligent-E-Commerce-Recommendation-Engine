@@ -1,0 +1,5 @@
+export * as authController from './auth.controller.js'
+export * as productController from './product.controller.js'
+export * as recommendationController from './recommendation.controller.js'
+export * as trackingController from './tracking.controller.js'
+export * as analyticsController from './analytics.controller.js'
