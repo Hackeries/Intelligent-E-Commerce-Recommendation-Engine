@@ -70,12 +70,10 @@ const userSchema = new Schema<IUser>(
     segments: {
       type: [String],
       default: [],
-      index: true,
     },
     lastActiveAt: {
       type: Date,
       default: Date.now,
-      index: true,
     },
     isActive: {
       type: Boolean,
@@ -94,7 +92,6 @@ const userSchema = new Schema<IUser>(
   }
 )
 
-userSchema.index({ email: 1 }, { unique: true })
 userSchema.index({ segments: 1 })
 userSchema.index({ lastActiveAt: -1 })
 userSchema.index({ createdAt: -1 })

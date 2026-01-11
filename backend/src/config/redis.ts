@@ -1,4 +1,4 @@
-import Redis from 'ioredis'
+import { Redis } from '@upstash/redis'
 import { config } from './index.js'
 import { logger } from '../utils/logger.js'
 
@@ -6,34 +6,28 @@ let redisClient: Redis | null = null
 
 export const getRedisClient = (): Redis => {
   if (!redisClient) {
-    redisClient = new Redis({
-      host: config.redis.host,
-      port: config.redis.port,
-      password: config.redis.password || undefined,
-      db: config.redis.db,
-      retryStrategy: (times) => {
-        const delay = Math.min(times * 50, 2000)
-        return delay
-      },
-      maxRetriesPerRequest: 3,
-      lazyConnect: true,
-    })
-
-    redisClient.on('connect', () => {
-      logger.info('Redis connected')
-    })
-
-    redisClient.on('error', (err) => {
-      logger.error('Redis error:', err)
-    })
-
-    redisClient.on('close', () => {
-      logger.warn('Redis connection closed')
-    })
-
-    redisClient.on('reconnecting', () => {
-      logger.info('Redis reconnecting...')
-    })
+    if (config.redis.url && config.redis.token) {
+      redisClient = new Redis({
+        url: config.redis.url,
+        token: config.redis.token,
+      })
+      logger.info('Upstash Redis client initialized')
+    } else {
+      logger.warn('Redis URL or token not configured, using mock client')
+      // Return a mock client that does nothing
+      redisClient = {
+        get: async () => null,
+        set: async () => 'OK',
+        del: async () => 1,
+        exists: async () => 0,
+        zadd: async () => 1,
+        zincrby: async () => 0,
+        zrange: async () => [],
+        expire: async () => 1,
+        incr: async () => 1,
+        incrby: async () => 0,
+      } as unknown as Redis
+    }
   }
 
   return redisClient
@@ -42,8 +36,11 @@ export const getRedisClient = (): Redis => {
 export const connectRedis = async (): Promise<Redis> => {
   const client = getRedisClient()
   try {
-    await client.connect()
-    logger.info('Redis connection established')
+    // Test connection with a simple ping
+    if (config.redis.url && config.redis.token) {
+      await client.ping()
+      logger.info('Redis connection established')
+    }
     return client
   } catch (error) {
     logger.warn('Redis connection failed, continuing without Redis:', error)
@@ -52,11 +49,8 @@ export const connectRedis = async (): Promise<Redis> => {
 }
 
 export const disconnectRedis = async (): Promise<void> => {
-  if (redisClient) {
-    await redisClient.quit()
-    redisClient = null
-    logger.info('Redis connection closed')
-  }
+  redisClient = null
+  logger.info('Redis connection closed')
 }
 
 export class CacheService {
@@ -72,7 +66,10 @@ export class CacheService {
     try {
       const data = await this.redis.get(key)
       if (!data) return null
-      return JSON.parse(data) as T
+      if (typeof data === 'string') {
+        return JSON.parse(data) as T
+      }
+      return data as T
     } catch (error) {
       logger.error(`Cache get error for key ${key}:`, error)
       return null
@@ -82,7 +79,7 @@ export class CacheService {
   async set<T>(key: string, value: T, ttl?: number): Promise<void> {
     try {
       const serialized = JSON.stringify(value)
-      await this.redis.setex(key, ttl ?? this.defaultTtl, serialized)
+      await this.redis.set(key, serialized, { ex: ttl ?? this.defaultTtl })
     } catch (error) {
       logger.error(`Cache set error for key ${key}:`, error)
     }
@@ -108,7 +105,7 @@ export class CacheService {
 
   async zadd(key: string, score: number, member: string): Promise<void> {
     try {
-      await this.redis.zadd(key, score, member)
+      await this.redis.zadd(key, { score, member })
     } catch (error) {
       logger.error(`Cache zadd error for key ${key}:`, error)
     }
@@ -124,7 +121,8 @@ export class CacheService {
 
   async zrevrange(key: string, start: number, stop: number): Promise<string[]> {
     try {
-      return await this.redis.zrevrange(key, start, stop)
+      const result = await this.redis.zrange(key, start, stop, { rev: true })
+      return result as string[]
     } catch (error) {
       logger.error(`Cache zrevrange error for key ${key}:`, error)
       return []
@@ -133,12 +131,12 @@ export class CacheService {
 
   async zrevrangeWithScores(key: string, start: number, stop: number): Promise<Array<{ member: string; score: number }>> {
     try {
-      const results = await this.redis.zrevrange(key, start, stop, 'WITHSCORES')
+      const result = await this.redis.zrange(key, start, stop, { rev: true, withScores: true })
       const pairs: Array<{ member: string; score: number }> = []
-      for (let i = 0; i < results.length; i += 2) {
+      for (let i = 0; i < result.length; i += 2) {
         pairs.push({
-          member: results[i],
-          score: parseFloat(results[i + 1]),
+          member: result[i] as string,
+          score: result[i + 1] as number,
         })
       }
       return pairs
@@ -153,26 +151,6 @@ export class CacheService {
       await this.redis.expire(key, ttl)
     } catch (error) {
       logger.error(`Cache expire error for key ${key}:`, error)
-    }
-  }
-
-  async xadd(stream: string, fields: Record<string, string>): Promise<string | null> {
-    try {
-      return await this.redis.xadd(stream, '*', ...Object.entries(fields).flat())
-    } catch (error) {
-      logger.error(`Cache xadd error for stream ${stream}:`, error)
-      return null
-    }
-  }
-
-  async xread(stream: string, lastId: string, count = 100, block = 5000): Promise<Array<[string, string[]]> | null> {
-    try {
-      const result = await this.redis.xread('BLOCK', block, 'COUNT', count, 'STREAMS', stream, lastId)
-      if (!result || !result[0]) return null
-      return result[0][1] as Array<[string, string[]]>
-    } catch (error) {
-      logger.error(`Cache xread error for stream ${stream}:`, error)
-      return null
     }
   }
 
@@ -191,6 +169,19 @@ export class CacheService {
     } catch (error) {
       logger.error(`Cache incrby error for key ${key}:`, error)
       return 0
+    }
+  }
+
+  async xadd(stream: string, fields: Record<string, string>): Promise<string | null> {
+    // Upstash REST API doesn't support XADD directly in the same way
+    // We'll simulate it using a sorted set for the worker
+    try {
+      const id = `${Date.now()}-0`
+      await this.redis.zadd(stream, { score: Date.now(), member: JSON.stringify({ id, ...fields }) })
+      return id
+    } catch (error) {
+      logger.error(`Cache xadd error for stream ${stream}:`, error)
+      return null
     }
   }
 }

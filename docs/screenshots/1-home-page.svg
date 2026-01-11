@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb"/>
+      <stop offset="100%" style="stop-color:#c026d3"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="500" fill="#f9fafb"/>
+  
+  <!-- Header -->
+  <rect width="800" height="60" fill="white" stroke="#e5e7eb"/>
+  <circle cx="40" cy="30" r="15" fill="url(#headerGrad)"/>
+  <text x="65" y="35" font-family="Arial" font-size="16" font-weight="bold" fill="#1f2937">Privora</text>
+  <text x="150" y="35" font-family="Arial" font-size="12" fill="#6b7280">Products</text>
+  <text x="220" y="35" font-family="Arial" font-size="12" fill="#6b7280">Featured</text>
+  <text x="290" y="35" font-family="Arial" font-size="12" fill="#6b7280">Dashboard</text>
+  <rect x="500" y="18" width="200" height="24" rx="12" fill="#f3f4f6"/>
+  <text x="520" y="35" font-family="Arial" font-size="11" fill="#9ca3af">Search products...</text>
+  
+  <!-- Hero Section -->
+  <rect y="60" width="800" height="200" fill="url(#headerGrad)"/>
+  <text x="50" y="130" font-family="Arial" font-size="28" font-weight="bold" fill="white">Discover Products</text>
+  <text x="50" y="165" font-family="Arial" font-size="28" font-weight="bold" fill="#f0abfc">Made for You</text>
+  <text x="50" y="200" font-family="Arial" font-size="12" fill="rgba(255,255,255,0.8)">Experience AI-powered recommendations with Google Gemini</text>
+  <rect x="50" y="220" width="100" height="30" rx="6" fill="white"/>
+  <text x="70" y="240" font-family="Arial" font-size="11" font-weight="bold" fill="#2563eb">Shop Now</text>
+  
+  <!-- Product Preview Cards in Hero -->
+  <g transform="translate(500, 80)">
+    <rect width="120" height="120" rx="10" fill="white" opacity="0.95"/>
+    <rect x="10" y="10" width="100" height="70" rx="5" fill="#e5e7eb"/>
+    <text x="10" y="95" font-family="Arial" font-size="9" fill="#1f2937">Wireless Headphones</text>
+    <text x="10" y="110" font-family="Arial" font-size="10" font-weight="bold" fill="#2563eb">$79.99</text>
+  </g>
+  <g transform="translate(640, 80)">
+    <rect width="120" height="120" rx="10" fill="white" opacity="0.95"/>
+    <rect x="10" y="10" width="100" height="70" rx="5" fill="#e5e7eb"/>
+    <text x="10" y="95" font-family="Arial" font-size="9" fill="#1f2937">Smart Watch Pro</text>
+    <text x="10" y="110" font-family="Arial" font-size="10" font-weight="bold" fill="#2563eb">$299.99</text>
+  </g>
+  
+  <!-- Featured Products Section -->
+  <text x="50" y="295" font-family="Arial" font-size="18" font-weight="bold" fill="#1f2937">Featured Products</text>
+  <text x="50" y="315" font-family="Arial" font-size="11" fill="#6b7280">Handpicked selections just for you</text>
+  
+  <!-- Product Cards -->
+  <g transform="translate(50, 330)">
+    <rect width="160" height="140" rx="10" fill="white" stroke="#e5e7eb"/>
+    <rect x="10" y="10" width="140" height="80" rx="5" fill="#f3f4f6"/>
+    <text x="10" y="105" font-family="Arial" font-size="10" fill="#6b7280">Electronics</text>
+    <text x="10" y="120" font-family="Arial" font-size="11" font-weight="500" fill="#1f2937">Gaming Keyboard</text>
+    <text x="10" y="135" font-family="Arial" font-size="12" font-weight="bold" fill="#1f2937">$129.99</text>
+  </g>
+  <g transform="translate(230, 330)">
+    <rect width="160" height="140" rx="10" fill="white" stroke="#e5e7eb"/>
+    <rect x="10" y="10" width="140" height="80" rx="5" fill="#f3f4f6"/>
+    <text x="10" y="105" font-family="Arial" font-size="10" fill="#6b7280">Fashion</text>
+    <text x="10" y="120" font-family="Arial" font-size="11" font-weight="500" fill="#1f2937">Leather Jacket</text>
+    <text x="10" y="135" font-family="Arial" font-size="12" font-weight="bold" fill="#1f2937">$199.99</text>
+  </g>
+  <g transform="translate(410, 330)">
+    <rect width="160" height="140" rx="10" fill="white" stroke="#e5e7eb"/>
+    <rect x="10" y="10" width="140" height="80" rx="5" fill="#f3f4f6"/>
+    <text x="10" y="105" font-family="Arial" font-size="10" fill="#6b7280">Home</text>
+    <text x="10" y="120" font-family="Arial" font-size="11" font-weight="500" fill="#1f2937">Robot Vacuum</text>
+    <text x="10" y="135" font-family="Arial" font-size="12" font-weight="bold" fill="#1f2937">$349.99</text>
+  </g>
+  <g transform="translate(590, 330)">
+    <rect width="160" height="140" rx="10" fill="white" stroke="#e5e7eb"/>
+    <rect x="10" y="10" width="140" height="80" rx="5" fill="#f3f4f6"/>
+    <text x="10" y="105" font-family="Arial" font-size="10" fill="#6b7280">Sports</text>
+    <text x="10" y="120" font-family="Arial" font-size="11" font-weight="500" fill="#1f2937">Yoga Mat</text>
+    <text x="10" y="135" font-family="Arial" font-size="12" font-weight="bold" fill="#1f2937">$39.99</text>
+  </g>
+  
+  <!-- Label -->
+  <rect x="300" y="480" width="200" height="20" rx="4" fill="#2563eb" opacity="0.1"/>
+  <text x="400" y="493" font-family="Arial" font-size="10" fill="#2563eb" text-anchor="middle">Homepage View</text>
+</svg>

@@ -56,12 +56,10 @@ const itemAssociationSchema = new Schema<IItemAssociation>(
       ref: 'Product',
       required: true,
       unique: true,
-      index: true,
     },
     category: {
       type: String,
       required: true,
-      index: true,
     },
     associations: {
       type: [relatedItemSchema],
@@ -88,7 +86,6 @@ const itemAssociationSchema = new Schema<IItemAssociation>(
   }
 )
 
-itemAssociationSchema.index({ itemId: 1 }, { unique: true })
 itemAssociationSchema.index({ category: 1 })
 itemAssociationSchema.index({ lastCalculatedAt: -1 })
 

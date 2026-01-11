@@ -18,6 +18,7 @@ const getProductsSchema = z.object({
   sortOrder: z.enum(['asc', 'desc']).default('desc'),
   inStock: z.string().transform(v => v === 'true').optional(),
   featured: z.string().transform(v => v === 'true').optional(),
+  deals: z.string().transform(v => v === 'true').optional(),
   tags: z.string().optional(),
 })
 
@@ -65,6 +66,9 @@ export const getProducts = asyncHandler(async (req: AuthenticatedRequest, res: R
   }
   if (params.featured) {
     query.isFeatured = true
+  }
+  if (params.deals) {
+    query.discount = { $gt: 0 }
   }
   if (params.tags) {
     query.tags = { $in: params.tags.split(',') }

@@ -124,6 +124,10 @@ cd frontend
 npm run dev
 ```
 
+**CREDENTIALS**
+Email: demo@example.com
+Password: demo123
+
 Access the application:
 - **Frontend**: http://localhost:5173
 - **API**: http://localhost:3001/api/v1

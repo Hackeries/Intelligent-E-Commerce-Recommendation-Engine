@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="headerGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb"/>
+      <stop offset="100%" style="stop-color:#c026d3"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22c55e"/>
+      <stop offset="100%" style="stop-color:#10b981"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f97316"/>
+      <stop offset="100%" style="stop-color:#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a855f7"/>
+      <stop offset="100%" style="stop-color:#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="500" fill="#f9fafb"/>
+  
+  <!-- Header -->
+  <rect width="800" height="60" fill="white" stroke="#e5e7eb"/>
+  <circle cx="40" cy="30" r="15" fill="url(#headerGrad5)"/>
+  <text x="65" y="35" font-family="Arial" font-size="16" font-weight="bold" fill="#1f2937">Privora</text>
+  <text x="150" y="35" font-family="Arial" font-size="12" fill="#6b7280">Products</text>
+  <text x="220" y="35" font-family="Arial" font-size="12" fill="#6b7280">Featured</text>
+  <text x="290" y="35" font-family="Arial" font-size="12" fill="#2563eb" font-weight="bold">Dashboard</text>
+  
+  <!-- Dashboard Header -->
+  <g transform="translate(40, 80)">
+    <rect width="30" height="30" rx="8" fill="url(#headerGrad5)"/>
+    <text x="10" y="21" font-family="Arial" font-size="14" fill="white">📊</text>
+    <text x="45" y="15" font-family="Arial" font-size="18" font-weight="bold" fill="#1f2937">Analytics Dashboard</text>
+    <text x="45" y="30" font-family="Arial" font-size="11" fill="#6b7280">Real-time recommendation engine metrics</text>
+  </g>
+  
+  <!-- Stats Cards -->
+  <g transform="translate(40, 130)">
+    <!-- Total Users -->
+    <rect width="165" height="80" rx="12" fill="white" stroke="#e5e7eb"/>
+    <text x="15" y="25" font-family="Arial" font-size="10" fill="#6b7280">Total Users</text>
+    <text x="15" y="50" font-family="Arial" font-size="20" font-weight="bold" fill="#1f2937">1.2K</text>
+    <rect x="115" y="15" width="35" height="35" rx="8" fill="url(#headerGrad5)"/>
+    <text x="126" y="37" font-family="Arial" font-size="14" fill="white">👥</text>
+    
+    <!-- Active Users -->
+    <g transform="translate(180, 0)">
+      <rect width="165" height="80" rx="12" fill="white" stroke="#e5e7eb"/>
+      <text x="15" y="25" font-family="Arial" font-size="10" fill="#6b7280">Active Users (24h)</text>
+      <text x="15" y="50" font-family="Arial" font-size="20" font-weight="bold" fill="#1f2937">342</text>
+      <rect x="115" y="15" width="35" height="35" rx="8" fill="url(#greenGrad)"/>
+      <text x="126" y="37" font-family="Arial" font-size="14" fill="white">📈</text>
+    </g>
+    
+    <!-- Total Products -->
+    <g transform="translate(360, 0)">
+      <rect width="165" height="80" rx="12" fill="white" stroke="#e5e7eb"/>
+      <text x="15" y="25" font-family="Arial" font-size="10" fill="#6b7280">Total Products</text>
+      <text x="15" y="50" font-family="Arial" font-size="20" font-weight="bold" fill="#1f2937">50</text>
+      <rect x="115" y="15" width="35" height="35" rx="8" fill="url(#orangeGrad)"/>
+      <text x="126" y="37" font-family="Arial" font-size="14" fill="white">📦</text>
+    </g>
+    
+    <!-- Total Revenue -->
+    <g transform="translate(540, 0)">
+      <rect width="165" height="80" rx="12" fill="white" stroke="#e5e7eb"/>
+      <text x="15" y="25" font-family="Arial" font-size="10" fill="#6b7280">Total Revenue</text>
+      <text x="15" y="50" font-family="Arial" font-size="20" font-weight="bold" fill="#1f2937">$45.2K</text>
+      <rect x="115" y="15" width="35" height="35" rx="8" fill="url(#purpleGrad)"/>
+      <text x="126" y="37" font-family="Arial" font-size="14" fill="white">💰</text>
+    </g>
+  </g>
+  
+  <!-- Charts Row -->
+  <g transform="translate(40, 230)">
+    <!-- Recommendation Metrics -->
+    <rect width="350" height="170" rx="12" fill="white" stroke="#e5e7eb"/>
+    <text x="40" y="25" font-family="Arial" font-size="12" font-weight="bold" fill="#1f2937">✨ Recommendation Metrics</text>
+    
+    <g transform="translate(20, 45)">
+      <!-- Metric 1 -->
+      <rect width="145" height="50" rx="8" fill="#f9fafb"/>
+      <text x="50" y="15" font-family="Arial" font-size="8" fill="#6b7280">Total Requests</text>
+      <text x="50" y="35" font-family="Arial" font-size="14" font-weight="bold" fill="#1f2937">12.5K</text>
+      <rect x="10" y="10" width="30" height="30" rx="6" fill="white"/>
+      <text x="18" y="30" font-family="Arial" font-size="12" fill="#2563eb">⚡</text>
+      
+      <!-- Metric 2 -->
+      <g transform="translate(160, 0)">
+        <rect width="145" height="50" rx="8" fill="#f9fafb"/>
+        <text x="50" y="15" font-family="Arial" font-size="8" fill="#6b7280">Avg Latency</text>
+        <text x="50" y="35" font-family="Arial" font-size="14" font-weight="bold" fill="#1f2937">85ms</text>
+        <text x="95" y="35" font-family="Arial" font-size="8" fill="#6b7280">P95: 220ms</text>
+        <rect x="10" y="10" width="30" height="30" rx="6" fill="white"/>
+        <text x="18" y="30" font-family="Arial" font-size="12" fill="#2563eb">⏱</text>
+      </g>
+    </g>
+    
+    <g transform="translate(20, 105)">
+      <!-- Metric 3 -->
+      <rect width="145" height="50" rx="8" fill="#f9fafb"/>
+      <text x="50" y="15" font-family="Arial" font-size="8" fill="#6b7280">Cache Hit Rate</text>
+      <text x="50" y="35" font-family="Arial" font-size="14" font-weight="bold" fill="#1f2937">78.5%</text>
+      <rect x="10" y="10" width="30" height="30" rx="6" fill="white"/>
+      <text x="18" y="30" font-family="Arial" font-size="12" fill="#2563eb">💾</text>
+      
+      <!-- Metric 4 -->
+      <g transform="translate(160, 0)">
+        <rect width="145" height="50" rx="8" fill="#f9fafb"/>
+        <text x="50" y="15" font-family="Arial" font-size="8" fill="#6b7280">Gemini Usage</text>
+        <text x="50" y="35" font-family="Arial" font-size="14" font-weight="bold" fill="#1f2937">65.2%</text>
+        <rect x="10" y="10" width="30" height="30" rx="6" fill="white"/>
+        <text x="18" y="30" font-family="Arial" font-size="12" fill="#2563eb">✨</text>
+      </g>
+    </g>
+    
+    <!-- Algorithm Distribution Chart -->
+    <g transform="translate(370, 0)">
+      <rect width="350" height="170" rx="12" fill="white" stroke="#e5e7eb"/>
+      <text x="40" y="25" font-family="Arial" font-size="12" font-weight="bold" fill="#1f2937">📈 Algorithm Distribution</text>
+      
+      <!-- Pie Chart -->
+      <circle cx="100" cy="100" r="50" fill="none" stroke="#6366f1" stroke-width="20" stroke-dasharray="100 157" transform="rotate(-90 100 100)"/>
+      <circle cx="100" cy="100" r="50" fill="none" stroke="#8b5cf6" stroke-width="20" stroke-dasharray="70 157" stroke-dashoffset="-100" transform="rotate(-90 100 100)"/>
+      <circle cx="100" cy="100" r="50" fill="none" stroke="#a855f7" stroke-width="20" stroke-dasharray="50 157" stroke-dashoffset="-170" transform="rotate(-90 100 100)"/>
+      <circle cx="100" cy="100" r="30" fill="white"/>
+      
+      <!-- Legend -->
+      <g transform="translate(180, 60)">
+        <rect width="10" height="10" rx="2" fill="#6366f1"/>
+        <text x="15" y="9" font-family="Arial" font-size="9" fill="#374151">hybrid (45%)</text>
+        
+        <rect y="20" width="10" height="10" rx="2" fill="#8b5cf6"/>
+        <text x="15" y="29" font-family="Arial" font-size="9" fill="#374151">trending (35%)</text>
+        
+        <rect y="40" width="10" height="10" rx="2" fill="#a855f7"/>
+        <text x="15" y="49" font-family="Arial" font-size="9" fill="#374151">similar (20%)</text>
+      </g>
+    </g>
+  </g>
+  
+  <!-- Gemini Banner -->
+  <rect x="40" y="420" width="720" height="60" rx="12" fill="url(#headerGrad5)"/>
+  <g transform="translate(60, 440)">
+    <text font-family="Arial" font-size="14" fill="white">✨</text>
+    <text x="25" y="5" font-family="Arial" font-size="14" font-weight="bold" fill="white">Powered by Google Gemini AI</text>
+    <text x="25" y="22" font-family="Arial" font-size="10" fill="rgba(255,255,255,0.8)">Advanced AI-powered recommendations with real-time personalization</text>
+  </g>
+  
+  <!-- Label -->
+  <rect x="300" y="480" width="200" height="20" rx="4" fill="white" opacity="0.3"/>
+  <text x="400" y="493" font-family="Arial" font-size="10" fill="white" text-anchor="middle">Analytics Dashboard</text>
+</svg>

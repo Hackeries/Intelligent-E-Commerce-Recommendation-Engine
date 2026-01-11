@@ -23,6 +23,7 @@ export type Placement =
   | 'recommendations'
   | 'email'
   | 'external'
+  | 'product_card'
 
 export interface IEventContext {
   placement?: Placement
@@ -58,7 +59,7 @@ const eventContextSchema = new Schema<IEventContext>(
   {
     placement: {
       type: String,
-      enum: ['home', 'pdp', 'plp', 'cart', 'checkout', 'search_results', 'recommendations', 'email', 'external'],
+      enum: ['home', 'pdp', 'plp', 'cart', 'checkout', 'search_results', 'recommendations', 'email', 'external', 'product_card'],
     },
     referrer: String,
     durationMs: { type: Number, min: 0 },
@@ -79,16 +80,13 @@ const eventSchema = new Schema<IEvent>(
     userId: {
       type: Schema.Types.ObjectId,
       ref: 'User',
-      index: true,
     },
     sessionId: {
       type: String,
       required: [true, 'Session ID is required'],
-      index: true,
     },
     deviceId: {
       type: String,
-      index: true,
     },
     type: {
       type: String,
@@ -106,12 +104,10 @@ const eventSchema = new Schema<IEvent>(
         'share',
         'review',
       ],
-      index: true,
     },
     itemId: {
       type: Schema.Types.ObjectId,
       ref: 'Product',
-      index: true,
     },
     itemIds: [{
       type: Schema.Types.ObjectId,
@@ -119,13 +115,11 @@ const eventSchema = new Schema<IEvent>(
     }],
     category: {
       type: String,
-      index: true,
     },
     ts: {
       type: Date,
       required: true,
       default: Date.now,
-      index: true,
     },
     context: {
       type: eventContextSchema,
@@ -134,7 +128,6 @@ const eventSchema = new Schema<IEvent>(
     processed: {
       type: Boolean,
       default: false,
-      index: true,
     },
     processedAt: {
       type: Date,

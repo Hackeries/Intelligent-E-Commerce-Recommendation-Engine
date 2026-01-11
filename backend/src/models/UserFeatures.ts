@@ -52,12 +52,10 @@ const userFeaturesSchema = new Schema<IUserFeatures>(
       ref: 'User',
       required: true,
       unique: true,
-      index: true,
     },
     lastUpdatedAt: {
       type: Date,
       default: Date.now,
-      index: true,
     },
     categoryAffinity: {
       type: Map,
@@ -129,7 +127,6 @@ const userFeaturesSchema = new Schema<IUserFeatures>(
     segments: {
       type: [String],
       default: [],
-      index: true,
     },
     lastActiveCategories: {
       type: [String],
@@ -160,7 +157,6 @@ const userFeaturesSchema = new Schema<IUserFeatures>(
   }
 )
 
-userFeaturesSchema.index({ userId: 1 }, { unique: true })
 userFeaturesSchema.index({ lastUpdatedAt: -1 })
 userFeaturesSchema.index({ segments: 1 })
 

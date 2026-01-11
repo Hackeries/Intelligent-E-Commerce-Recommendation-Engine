@@ -101,17 +101,14 @@ const productSchema = new Schema<IProduct>(
       type: String,
       required: [true, 'Category is required'],
       trim: true,
-      index: true,
     },
     subcategory: {
       type: String,
       trim: true,
-      index: true,
     },
     tags: {
       type: [String],
       default: [],
-      index: true,
     },
     price: {
       type: Number,
@@ -150,12 +147,10 @@ const productSchema = new Schema<IProduct>(
     isFeatured: {
       type: Boolean,
       default: false,
-      index: true,
     },
     isActive: {
       type: Boolean,
       default: true,
-      index: true,
     },
     viewCount: {
       type: Number,

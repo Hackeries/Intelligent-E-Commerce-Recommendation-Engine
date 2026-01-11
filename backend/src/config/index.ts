@@ -10,6 +10,8 @@ const envSchema = z.object({
 
   MONGODB_URI: z.string().default('mongodb://localhost:27017/ecommerce_recommendations'),
 
+  REDIS_URL: z.string().optional(),
+  REDIS_TOKEN: z.string().optional(),
   REDIS_HOST: z.string().default('localhost'),
   REDIS_PORT: z.string().transform(Number).default('6379'),
   REDIS_PASSWORD: z.string().optional(),
@@ -19,7 +21,7 @@ const envSchema = z.object({
   JWT_EXPIRES_IN: z.string().default('7d'),
 
   GEMINI_API_KEY: z.string().optional(),
-  GEMINI_MODEL: z.string().default('gemini-1.5-flash'),
+  GEMINI_MODEL: z.string().default('gemini-2.0-flash'),
 
   RATE_LIMIT_WINDOW_MS: z.string().transform(Number).default('900000'),
   RATE_LIMIT_MAX_REQUESTS: z.string().transform(Number).default('100'),
@@ -57,6 +59,8 @@ export const config = {
   },
 
   redis: {
+    url: parsed.data.REDIS_URL,
+    token: parsed.data.REDIS_TOKEN,
     host: parsed.data.REDIS_HOST,
     port: parsed.data.REDIS_PORT,
     password: parsed.data.REDIS_PASSWORD,

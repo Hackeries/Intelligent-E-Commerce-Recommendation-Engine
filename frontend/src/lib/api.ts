@@ -127,7 +127,7 @@ export interface DashboardMetrics {
 export const productsApi = {
   getAll: async (params?: Record<string, string>) => {
     const { data } = await api.get('/products', { params })
-    return data.data
+    return data.data.products as Product[]
   },
 
   getById: async (id: string) => {
